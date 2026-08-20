@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+build
+.DS_Store
+*.log
+.env*.local
+next-env.d.ts
+
+# Generated placeholder imagery (recreated by `npm run assets`)
+/public/static/generated
+
+# Never commit local env / secrets (PAT, keys)
+.env*

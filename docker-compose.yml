@@ -1,0 +1,25 @@
+# Frontend-only template library. No backend, no database.
+# Usage:
+#   docker compose up --build      -> production build on http://localhost:3000
+#   docker compose --profile dev up -> hot-reload dev server on http://localhost:3000
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  # Optional development container with hot reload and mounted source.
+  dev:
+    image: node:22-alpine
+    profiles: ["dev"]
+    working_dir: /app
+    command: sh -c "npm install && npm run dev"
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
